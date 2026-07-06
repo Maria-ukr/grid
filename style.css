@@ -10,6 +10,147 @@ body {
   color: #fff;
 }
 
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.animation {
+  padding: 2rem;
+  text-align: center;
+}
+.animation-wrap {
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+}
+.orbit1, .orbit2, .orbit3 {
+  border: 1px solid #fff;
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+}
+.orbit1 {
+  width: 100%;
+  height: 100%;
+}
+.orbit2 {
+  width: 45%;
+  height: 45%;
+}
+.orbit3 {
+  width: 73%;
+  height: 73%;
+}
+
+.planet1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: rotate 7s linear infinite;
+
+}
+.planet1:after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  background-color: #fff;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 22;
+}
+.planet2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: rotate2 7s linear infinite;
+
+}
+.planet2:after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  background-color: #fff;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 22;
+}
+.planet3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: rotate3 6s linear infinite;
+  animation-delay: .13s;
+
+}
+.planet3:after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  background-color: #fff;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 22;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate2 {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rotate3 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.box {
+  margin-top: 2rem;
+  height: 80dvh;
+  mask-image: linear-gradient(
+      to bottom, 
+      #000 30%, 
+      transparent 100%
+    );
+  -webkit-mask-image: linear-gradient(to bottom, 
+    transparent 0%, 
+    black 20%, 
+    black 80%, 
+    transparent 100%);
+  mask-image: linear-gradient(to bottom, 
+    transparent 0%, 
+    black 20%, 
+    black 80%, 
+    transparent 100%);
+}
+
 .work-wrap {
   margin: 4rem auto;
   padding: 1rem 15px;
@@ -40,6 +181,8 @@ body {
 .work-grid-inner {
   width: 30%;
   height: 250px;
+  overflow: hidden;
+  border-radius: 3px;
   overflow: hidden;
   img {
     width: 100%;
